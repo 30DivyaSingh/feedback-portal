@@ -17,7 +17,7 @@ function App() {
     async function fetchSummary() {
         try {
             const response = await fetch(
-                "http://localhost:5001/api/feedback/summary"
+                "/api/feedback/summary"
             );
 
             const data = await response.json();
@@ -46,7 +46,7 @@ function App() {
 
         try {
             const response = await fetch(
-                "http://localhost:5001/api/feedback",
+                "/api/feedback",
                 {
                     method: "POST",
                     headers: {
