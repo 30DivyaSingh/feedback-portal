@@ -10,6 +10,8 @@ function App() {
     const [message, setMessage] = useState("");
     const [totalFeedback, setTotalFeedback] = useState(0);
     const [averageRating, setAverageRating] = useState(0);
+    const [ratingDistribution, setRatingDistribution] = useState([]);
+    const [categoryStats, setCategoryStats] = useState([]);
 
     // Fetch dashboard summary from backend
     async function fetchSummary() {
@@ -21,9 +23,11 @@ function App() {
             const data = await response.json();
 
             if (response.ok) {
-                setTotalFeedback(data.summary.totalFeedback);
-                setAverageRating(data.summary.averageRating);
-            } else {
+    setTotalFeedback(data.summary.totalFeedback);
+    setAverageRating(data.summary.averageRating);
+    setRatingDistribution(data.summary.ratingDistribution);
+    setCategoryStats(data.summary.categoryStats);
+} else {
                 console.error("Unable to fetch summary:", data);
             }
         } catch (error) {
@@ -109,6 +113,65 @@ function App() {
                             <h2>{averageRating.toFixed(1)} / 5</h2>
                         </div>
                     </div>
+
+<div className="rating-section">
+    <h2>Rating Distribution</h2>
+
+    {[5, 4, 3, 2, 1].map((star) => {
+        const ratingData = ratingDistribution.find(
+            (item) => item.rating === star
+        );
+
+        const count = ratingData ? ratingData.count : 0;
+
+        const percentage = totalFeedback > 0
+            ? (count / totalFeedback) * 100
+            : 0;
+
+        return (
+            <div className="rating-row" key={star}>
+                <span>{star} ★</span>
+
+                <div className="rating-bar">
+                    <div
+                        className="rating-fill"
+                        style={{ width: `${percentage}%` }}
+                    ></div>
+                </div>
+
+                <span>{count}</span>
+            </div>
+        );
+    })}
+</div>
+
+
+<div className="category-section">
+    <h2>Category-wise Feedback</h2>
+
+    {[
+        "Service",
+        "Website Experience",
+        "Product Quality",
+        "Customer Support",
+        "Overall Experience"
+    ].map((categoryName) => {
+        const categoryData = categoryStats.find(
+            (item) => item.category === categoryName
+        );
+
+        const count = categoryData ? categoryData.count : 0;
+
+        return (
+            <div className="category-row" key={categoryName}>
+                <span>{categoryName}</span>
+                <strong>{count}</strong>
+            </div>
+        );
+    })}
+</div>
+
+
                 </section>
 
                 <section id="feedback" className="feedback-section">
