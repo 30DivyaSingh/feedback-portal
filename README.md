@@ -425,5 +425,4 @@ The project also provided practical experience in debugging deployment issues, c
 
 **Project:** Feedback Portal  
 **Developer:** Divya Singh  
-**Role:** Full Stack Development Intern  
-**GitHub:** https://github.com/30DivyaSingh/feedback-portal  
+**Role:** Full Stack Development Intern
